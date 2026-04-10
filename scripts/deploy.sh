@@ -13,6 +13,19 @@ if [ -f "$APP_DIR/api/requirements.txt" ] && [ -x "$APP_DIR/.venv/bin/python3" ]
   "$APP_DIR/.venv/bin/pip" install -r "$APP_DIR/api/requirements.txt"
 fi
 
+if ! command -v npm >/dev/null 2>&1; then
+  export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
+fi
+
+if ! command -v npm >/dev/null 2>&1 && [ -s "/home/deployer/.nvm/nvm.sh" ]; then
+  . "/home/deployer/.nvm/nvm.sh"
+fi
+
+if ! command -v npm >/dev/null 2>&1; then
+  echo "npm is not available for deploy user" >&2
+  exit 1
+fi
+
 npm ci
 npm run build
 

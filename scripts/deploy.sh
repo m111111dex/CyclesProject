@@ -9,7 +9,7 @@ cd "$APP_DIR"
 git fetch origin "$BRANCH"
 git reset --hard "origin/$BRANCH"
 
-if [ -f "$APP_DIR/api/requirements.txt" ]; then
+if [ -f "$APP_DIR/api/requirements.txt" ] && [ -x "$APP_DIR/.venv/bin/python3" ] && [ -x "$APP_DIR/.venv/bin/pip" ]; then
   "$APP_DIR/.venv/bin/pip" install -r "$APP_DIR/api/requirements.txt"
 fi
 
